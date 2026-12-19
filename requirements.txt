@@ -1,0 +1,11 @@
+# Core & Desktop GUI dependencies for JORDI All-in-One Diagnostic & Utility Toolbox
+PySide6>=6.7.0
+Pillow>=10.0.0
+psutil>=5.9.0
+pypdf>=5.0.0
+cryptography>=42.0.0
+openpyxl>=3.1.0
+numpy>=1.26.0
+opencv-python-headless>=4.9.0
+yt-dlp>=2024.1.0
+imageio-ffmpeg>=0.5.1

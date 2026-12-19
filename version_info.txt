@@ -1,0 +1,35 @@
+# UTF-8
+# Windows PE Version Metadata for JORDI_Toolbox.exe
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(3, 0, 0, 0),
+    prodvers=(3, 0, 0, 0),
+    mask=0x3f,
+    flags=0x0,
+    OS=0x40004,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo(
+      [
+        StringTable(
+          u'040904B0',
+          [
+            StringStruct(u'CompanyName', u'Jordi Si Kasep Soleh'),
+            StringStruct(u'FileDescription', u'JORDI All-in-One Diagnostic & Utility Toolbox'),
+            StringStruct(u'FileVersion', u'3.0.0.0'),
+            StringStruct(u'InternalName', u'JORDI_Toolbox'),
+            StringStruct(u'LegalCopyright', u'Copyright (C) 2026 Jordi Si Kasep Soleh'),
+            StringStruct(u'OriginalFilename', u'JORDI_Toolbox.exe'),
+            StringStruct(u'ProductName', u'JORDI All-in-One Diagnostic & Utility Toolbox'),
+            StringStruct(u'ProductVersion', u'3.0.0.0'),
+            StringStruct(u'Comments', u'Created By: Jordi Si Kasep Soleh — v3.0 Cyberpunk Panda Suite (23 Modules)'),
+          ]
+        )
+      ]
+    ),
+    VarFileInfo([VarStruct(u'Translation', [1033, 1200])])
+  ]
+)

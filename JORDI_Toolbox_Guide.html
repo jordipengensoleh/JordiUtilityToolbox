@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JORDI Toolbox — Panduan Lengkap Windows &amp; Termux + Semua 23 Fitur</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --bg-2: #0d1526;
+    --panel: #101b33;
+    --panel-hover: #152444;
+    --cyan: #00e5ff;
+    --red: #ff3b5c;
+    --green: #2ee59d;
+    --yellow: #ffd166;
+    --purple: #b784ff;
+    --text: #eef5ff;
+    --muted: #96accb;
+    --border: rgba(0, 229, 255, 0.24);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at top right, #122347 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 26px 16px 64px; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, rgba(16, 27, 51, 0.96), rgba(8, 13, 25, 0.98));
+    border: 1px solid var(--cyan);
+    border-radius: 16px;
+    padding: 26px 26px 22px;
+    box-shadow: 0 0 34px rgba(0, 229, 255, 0.14);
+    margin-bottom: 26px;
+  }
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    background: rgba(255, 59, 92, 0.16);
+    border: 1px solid var(--red);
+    color: #ff8096;
+  }
+  .pill-cyan {
+    background: rgba(0, 229, 255, 0.12);
+    border-color: var(--cyan);
+    color: var(--cyan);
+  }
+  .hero h1 {
+    margin: 12px 0 8px;
+    font-size: clamp(22px, 3.2vw, 34px);
+    color: #fff;
+    line-height: 1.25;
+  }
+  .hero h1 span { color: var(--cyan); }
+  .hero p { margin: 0; color: var(--muted); max-width: 820px; font-size: 14.5px; }
+
+  .quick-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 18px;
+  }
+  .quick-nav a {
+    text-decoration: none;
+    color: var(--text);
+    background: rgba(0, 229, 255, 0.08);
+    border: 1px solid var(--border);
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.18s;
+  }
+  .quick-nav a:hover {
+    background: rgba(0, 229, 255, 0.2);
+    border-color: var(--cyan);
+    transform: translateY(-1px);
+  }
+
+  /* Section Header */
+  .sec-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 38px 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: clamp(18px, 2.2vw, 22px);
+    color: var(--cyan);
+    letter-spacing: 0.3px;
+  }
+  .sec-head .sub { font-size: 13px; color: var(--muted); }
+
+  /* Guide Grid (Windows & Termux) */
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 20px;
+  }
+  .card h3 {
+    margin: 0 0 10px;
+    font-size: 17px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .step-ol {
+    margin: 0;
+    padding-left: 20px;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+  .step-ol li { margin-bottom: 10px; }
+  .step-ol strong { color: var(--text); }
+
+  /* Code block with Copy button */
+  .code-wrap {
+    position: relative;
+    margin: 8px 0 10px;
+    background: #060a12;
+    border: 1px solid rgba(0, 229, 255, 0.25);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .code-wrap pre {
+    margin: 0;
+    padding: 11px 64px 11px 12px;
+    font-family: Consolas, 'Cascadia Mono', monospace;
+    font-size: 12.5px;
+    color: #9bf4ff;
+    overflow-x: auto;
+    line-height: 1.5;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: rgba(0, 229, 255, 0.14);
+    border: 1px solid rgba(0, 229, 255, 0.4);
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .copy-btn:hover { background: rgba(0, 229, 255, 0.28); color: #fff; }
+  .copy-btn.copied { background: rgba(46, 229, 157, 0.25); border-color: var(--green); color: var(--green); }
+
+  /* Callout boxes */
+  .callout {
+    border-radius: 9px;
+    padding: 12px 14px;
+    font-size: 13px;
+    margin-top: 12px;
+  }
+  .callout-info {
+    background: rgba(0, 229, 255, 0.08);
+    border-left: 3px solid var(--cyan);
+    color: #d6f7ff;
+  }
+  .callout-warn {
+    background: rgba(255, 209, 102, 0.09);
+    border-left: 3px solid var(--yellow);
+    color: #ffe8a8;
+  }
+  .callout-danger {
+    background: rgba(255, 59, 92, 0.1);
+    border-left: 3px solid var(--red);
+    color: #ffb8c5;
+  }
+  .callout-ok {
+    background: rgba(46, 229, 157, 0.09);
+    border-left: 3px solid var(--green);
+    color: #c2ffe5;
+  }
+
+  /* Filter & Search Bar */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .search-input {
+    flex: 1 1 250px;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.15); }
+  .filter-btn {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 9px 13px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: rgba(0, 229, 255, 0.18);
+    border-color: var(--cyan);
+    color: #fff;
+  }
+  .count-note {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: -8px 0 14px;
+  }
+
+  /* Feature Cards */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+  }
+  .tool-card {
+    background: var(--panel);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 12px;
+    padding: 18px 19px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: 0.2s;
+  }
+  .tool-card:hover {
+    background: var(--panel-hover);
+    border-color: var(--cyan);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 229, 255, 0.08);
+  }
+  .tool-card.hidden { display: none; }
+  .tool-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .left-badges { display: flex; align-items: center; gap: 8px; }
+  .num-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 7px;
+    background: rgba(255, 59, 92, 0.18);
+    border: 1px solid var(--red);
+    color: #ff7e94;
+    font-family: Consolas, monospace;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .cat-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--cyan);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .plat-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .plat-both {
+    background: rgba(46, 229, 157, 0.13);
+    border: 1px solid rgba(46, 229, 157, 0.45);
+    color: var(--green);
+  }
+  .plat-partial {
+    background: rgba(255, 209, 102, 0.13);
+    border: 1px solid rgba(255, 209, 102, 0.45);
+    color: var(--yellow);
+  }
+  .tool-card h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #fff;
+  }
+  .tool-desc {
+    margin: 0;
+    font-size: 13.5px;
+    color: #c5d6ee;
+  }
+  .sub-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 12.8px;
+    color: var(--muted);
+  }
+  .sub-list li { margin-bottom: 4px; }
+  .sub-list strong { color: var(--text); }
+  .tool-foot {
+    margin-top: auto;
+    padding-top: 9px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .use-line {
+    font-size: 12.2px;
+    color: var(--green);
+  }
+  .kw-row {
+    font-size: 11.8px;
+    color: #9ed8ff;
+    font-family: Consolas, monospace;
+    background: rgba(0, 0, 0, 0.32);
+    padding: 4px 8px;
+    border-radius: 6px;
+    align-self: flex-start;
+  }
+
+  /* Compatibility Table */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--panel);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13.2px; }
+  th {
+    text-align: left;
+    padding: 11px 13px;
+    background: rgba(0, 229, 255, 0.1);
+    color: var(--cyan);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  td {
+    padding: 10px 13px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    color: var(--muted);
+    vertical-align: top;
+  }
+  td strong { color: var(--text); }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(0, 229, 255, 0.04); }
+  .ok { color: var(--green); font-weight: 700; }
+  .part { color: var(--yellow); font-weight: 700; }
+  .winonly { color: #ff8096; font-weight: 700; }
+
+  /* FAQ Grid */
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+  }
+  .faq-card {
+    background: var(--panel);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 11px;
+    padding: 16px 18px;
+  }
+  .faq-card h4 { margin: 0 0 7px; font-size: 14.5px; color: var(--cyan); }
+  .faq-card p { margin: 0; font-size: 13px; color: var(--muted); }
+
+  code {
+    font-family: Consolas, 'Cascadia Mono', monospace;
+    background: rgba(0, 229, 255, 0.12);
+    color: #93f4ff;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.91em;
+  }
+  footer {
+    margin-top: 48px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12.5px;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+  @media (max-width: 600px) {
+    .tools-grid { grid-template-columns: 1fr; }
+    .guide-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-top">
+      <span class="pill">JORDI All-in-One Diagnostic &amp; Utility Toolbox</span>
+      <span class="pill pill-cyan">Windows 10/11 &bull; Android Termux &bull; Linux</span>
+    </div>
+    <h1>Buku Panduan Lengkap <span>JORDI Toolbox</span> (23 Fitur)</h1>
+    <p>
+      Dokumentasi interaktif resmi untuk instalasi di <strong>Windows</strong> maupun <strong>Android Termux</strong>,
+      solusi khusus monitor suhu/RAM di HP, serta penjelasan detail setiap fitur dan sub-fitur dari menu
+      <code>[1]</code> sampai <code>[20]</code>, <code>[R]</code>, <code>[T]</code>, dan <code>[D]</code>.
+    </p>
+    <div class="quick-nav">
+      <a href="#panduan-install">🚀 Panduan Install (Windows &amp; Termux)</a>
+      <a href="#termux-suhu">🌡️ Solusi Monitor Suhu &amp; RAM di Termux</a>
+      <a href="#semua-fitur">🧰 Katalog Lengkap 23 Fitur</a>
+      <a href="#kompatibilitas">📱 Tabel Windows vs Termux</a>
+      <a href="#tips-faq">⚡ Tips &amp; FAQ</a>
+    </div>
+  </section>
+
+  <!-- SECTION 1: PANDUAN INSTALASI WINDOWS & TERMUX -->
+  <div class="sec-head" id="panduan-install">
+    <h2>🚀 Panduan Instalasi &amp; Menjalankan</h2>
+    <span class="sub">Pilih perangkat kamu: PC Windows atau HP Android (Termux)</span>
+  </div>
+
+  <div class="guide-grid">
+    <!-- Windows Guide -->
+    <div class="card">
+      <h3>🖥️ Panduan di Windows 10 / 11</h3>
+      <ol class="step-ol">
+        <li>
+          <strong>Pastikan Python 3.10+ terpasang</strong> (centang <em>Add Python to PATH</em> saat install).
+        </li>
+        <li>
+          <strong>Buka terminal (Windows Terminal / PowerShell)</strong> di dalam folder project:
+          <div class="code-wrap">
+            <button class="copy-btn" data-copy="pip install -r requirements.txt">Copy</button>
+            <pre>pip install -r requirements.txt</pre>
+          </div>
+          *(Atau langsung jalankan Toolbox lalu buka menu <code>[D] Dependency Manager</code> untuk install otomatis).*
+        </li>
+        <li>
+          <strong>Jalankan JORDI Toolbox:</strong>
+          <div class="code-wrap">
+            <button class="copy-btn" data-copy="python toolbox.py">Copy</button>
+            <pre>python toolbox.py</pre>
+          </div>
+          Otomatis meminta izin <strong>Administrator (UAC)</strong> agar Cleaner, Startup Manager, dan System Monitor berjalan maksimal.
+        </li>
+        <li>
+          <strong>Mode Tanpa Admin (opsional):</strong>
+          <div class="code-wrap">
+            <button class="copy-btn" data-copy="python toolbox.py --no-admin">Copy</button>
+            <pre>python toolbox.py --no-admin</pre>
+          </div>
+        </li>
+      </ol>
+      <div class="callout callout-ok">
+        <strong>Tips Windows Terminal:</strong> Gunakan <strong>Windows Terminal</strong> (default Windows 11) agar banner Dense Cyber Panda, QR Code Unicode, dan warna Rainbow 256-warna tampil paling tajam.
+      </div>
+    </div>
+
+    <!-- Termux Guide -->
+    <div class="card">
+      <h3>📱 Panduan Lengkap di Android Termux</h3>
+      <ol class="step-ol">
+        <li>
+          <strong>Install Termux dari F-Droid / GitHub</strong> *(bukan dari Play Store lama)*, lalu buka Termux dan beri izin penyimpanan HP:
+          <div class="code-wrap">
+            <button class="copy-btn" data-copy="termux-setup-storage">Copy</button>
+            <pre>termux-setup-storage</pre>
+          </div>
+        </li>
+        <li>
+          <strong>Masuk ke folder project JORDI Toolbox</strong> (misal kamu taruh di folder Download HP):
+          <div class="code-wrap">
+            <button class="copy-btn" data-copy="cd ~/storage/downloads/Python-keren">Copy</button>
+            <pre>cd ~/storage/downloads/Python-keren</pre>
+          </div>
+          *(Sesuaikan nama foldernya; kalau ada spasi pakai tanda kutip, misal <code>cd "~/storage/downloads/Python keren"</code>).*
+        </li>
+        <li>
+          <strong>Jalankan installer otomatis Termux</strong> (install Python, FFmpeg, Pillow, yt-dlp, pypdf):
+          <div class="code-wrap">
+            <button class="copy-btn" data-copy="chmod +x install_termux.sh && ./install_termux.sh">Copy</button>
+            <pre>chmod +x install_termux.sh && ./install_termux.sh</pre>
+          </div>
+        </li>
+        <li>
+          <strong>Jalankan JORDI Toolbox di Termux:</strong>
+          <div class="code-wrap">
+            <button class="copy-btn" data-copy="python toolbox.py">Copy</button>
+            <pre>python toolbox.py</pre>
+          </div>
+        </li>
+      </ol>
+      <div class="callout callout-info">
+        <strong>Tampilan Responsif HP:</strong> Banner Cyber Panda + logo <code>JORDI</code> dan semua tabel/kartu otomatis menyesuaikan lebar layar HP portrait (40–50 kolom) agar tidak berantakan!
+      </div>
+    </div>
+  </div>
+
+  <!-- SPECIAL SECTION: TERMUX SENSOR / TEMP / RAM FIX -->
+  <div class="card" id="termux-suhu" style="margin-top: 18px; border-color: rgba(255, 209, 102, 0.45);">
+    <h3>🌡️ Kenapa Monitor Suhu, CPU &amp; RAM Terbatas di Termux? (Dan Cara Mengaktifkannya!)</h3>
+    <p style="margin: 0 0 10px; font-size: 13.5px; color: var(--muted);">
+      Pada Android 10–15 non-root, sistem keamanan Android (<strong>SELinux</strong>) memblokir aplikasi biasa agar tidak bisa membaca file sistem kernel seperti <code>/sys/class/thermal</code> (suhu CPU) dan <code>/proc/stat</code> (CPU%). Itu sebabnya di Termux tanpa setup tambahan, suhu kadang muncul <em>Unavailable / N/A</em>.
+    </p>
+    <div class="guide-grid">
+      <div>
+        <div class="callout callout-ok" style="margin-top: 0;">
+          <strong>✅ Solusi Resmi Aktifkan Suhu, Getar, Notifikasi &amp; Clipboard di Termux:</strong>
+          <ol class="step-ol" style="margin-top: 6px; color: #d8ffec;">
+            <li>Install aplikasi pendamping <strong>Termux:API</strong> dari sumber yang sama dengan Termux kamu (F-Droid / GitHub).</li>
+            <li>Buka Termux lalu install paket bridge-nya:
+              <div class="code-wrap">
+                <button class="copy-btn" data-copy="pkg install -y termux-api">Copy</button>
+                <pre>pkg install -y termux-api</pre>
+              </div>
+            </li>
+            <li>Tes apakah sensor baterai &amp; suhu sudah terbaca:
+              <div class="code-wrap">
+                <button class="copy-btn" data-copy="termux-battery-status">Copy</button>
+                <pre>termux-battery-status</pre>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+      <div>
+        <div class="callout callout-warn" style="margin-top: 0;">
+          <strong>ℹ️ Catatan Sensor di Android Non-Root:</strong>
+          <ul class="sub-list" style="margin-top: 6px; color: #ffebb8;">
+            <li><strong>Suhu:</strong> Dengan <code>termux-api</code>, System Monitor <code>[4]</code> otomatis membaca <strong>suhu baterai HP (&deg;C)</strong> secara akurat.</li>
+            <li><strong>RAM &amp; Storage:</strong> Tetap terbaca otomatis lewat pembaca bawaan <code>/proc/meminfo</code> &amp; <code>/sdcard</code> meski tanpa <code>psutil</code>!</li>
+            <li><strong>CPU %:</strong> Di beberapa HP Android 11+ non-root, Android mengunci <code>/proc/stat</code> sehingga CPU% memang dibatasi OS (tampil <em>N/A Restricted by OS</em>, bukan bug).</li>
+            <li><strong>Bonus Termux:API:</strong> Copy Password/Hash ke clipboard HP, getar alert saat target harga tercapai, dan notifikasi Android ikut aktif otomatis!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: ALL 23 FEATURES IN FULL DETAIL -->
+  <div class="sec-head" id="semua-fitur">
+    <h2>🧰 Katalog Lengkap Semua 23 Fitur &amp; Penjelasannya</h2>
+    <span class="sub">Lengkap dengan sub-fitur, kegunaan nyata, kompatibilitas, &amp; shortcut</span>
+  </div>
+
+  <div class="controls">
+    <input type="text" id="searchBox" class="search-input" placeholder="Cari fitur apa saja... (misal: drop, pdf, stego, pasfoto, jwt, 200kb, qr, hotspot, exif)">
+    <button class="filter-btn active" data-cat="all">Semua (28)</button>
+    <button class="filter-btn" data-cat="network">Network &amp; System (6)</button>
+    <button class="filter-btn" data-cat="files">Storage, Privacy &amp; Transfer (6)</button>
+    <button class="filter-btn" data-cat="media">Media, PDF, Creator &amp; Dev (8)</button>
+    <button class="filter-btn" data-cat="office">Office Suite (5)</button>
+    <button class="filter-btn" data-cat="core">Toolbox Mgmt (3)</button>
+  </div>
+  <div class="count-note" id="countNote">Menampilkan 23 dari 23 fitur.</div>
+
+  <div class="tools-grid" id="toolsGrid">
+
+    <!-- [1] -->
+    <article class="tool-card" data-cat="network">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[ 1]</span><span class="cat-tag">Network &amp; System</span></div>
+        <span class="plat-badge plat-both">Win + Termux ✅</span>
+      </div>
+      <h3>Website Status &amp; Error Diagnostic</h3>
+      <p class="tool-desc">Mengecek apakah sebuah website sedang aktif (UP) atau bermasalah (DOWN) secara instan.</p>
+      <ul class="sub-list">
+        <li><strong>DNS &amp; IP Lookup:</strong> Menampilkan alamat IP server tujuan.</li>
+        <li><strong>HTTP Probe &amp; Error Analyzer:</strong> Mendeteksi status <code>200 OK</code>, <code>403</code>, <code>404</code>, <code>500</code>, <code>502</code>, <code>503</code>, Timeout, hingga error SSL/TLS beserta penjelasannya.</li>
+        <li><strong>Auto-Log Report:</strong> Hasil scan otomatis tercatat ke menu <code>[R]</code> agar bisa diekspor jadi laporan HTML/TXT/JSON.</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: Cek apakah website kampus/kerjaan sedang down atau cuma koneksi kita yang lemot.</span>
+        <span class="kw-row">Shortcut: 1 | web, status, http, url</span>
+      </div>
+    </article>
+
+    <!-- [2] -->
+    <article class="tool-card" data-cat="network">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[ 2]</span><span class="cat-tag">Network &amp; System</span></div>
+        <span class="plat-badge plat-both">Win + Termux ✅</span>
+      </div>
+      <h3>Website Stability &amp; Multi-Ping Analyzer</h3>
+      <p class="tool-desc">Menguji kestabilan koneksi dan server secara mendalam (ala SRE / network engineer).</p>
+      <ul class="sub-list">
+        <li><strong>Multi-Layer Probe:</strong> Menggabungkan DNS timing, ICMP Ping, TCP Handshake, dan HTTP/S TTFB berulang.</li>
+        <li><strong>Statistik Lengkap:</strong> Availability %, Packet Loss, Min/Avg/P50/P95/Max latency, Jitter, dan deteksi lonjakan (Spike).</li>
+        <li><strong>Skor 0–100 &amp; Diagnosis:</strong> Menampilkan grafik ASCII timeline dan analisis akar masalah otomatis.</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: Cek apakah Wi-Fi sering putus-nyambung/lag saat main game atau meeting online.</span>
+        <span class="kw-row">Shortcut: 2 | ping, stability, jitter, uptime</span>
+      </div>
+    </article>
+
+    <!-- [3] -->
+    <article class="tool-card" data-cat="network">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[ 3]</span><span class="cat-tag">Network &amp; System</span></div>
+        <span class="plat-badge plat-both">Win + Termux ✅</span>
+      </div>
+      <h3>Internet Speed Test</h3>
+      <p class="tool-desc">Mengukur kecepatan internet langsung dari terminal tanpa iklan lewat server Cloudflare Edge.</p>
+      <ul class="sub-list">
+        <li><strong>Info Koneksi:</strong> Menampilkan Public IP, nama ISP, kota/lokasi, dan edge server terdekat.</li>
+        <li><strong>Pengukuran Penuh:</strong> Ping rata-rata, Jitter, kecepatan <strong>Download (Mbps)</strong>, dan <strong>Upload (Mbps)</strong> + rating kualitas koneksi.</li>
+        <li><strong>Auto-Log Report:</strong> Hasil tes otomatis masuk ke riwayat <code>[R]</code> untuk disimpan.</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: Cek kecepatan Wi-Fi/kuota tanpa harus buka browser berat.</span>
+        <span class="kw-row">Shortcut: 3 | speed, speedtest, mbps</span>
+      </div>
+    </article>
+
+    <!-- [4] -->
+    <article class="tool-card" data-cat="network">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[ 4]</span><span class="cat-tag">Network &amp; System</span></div>
+        <span class="plat-badge plat-partial">Win Full / Termux +API ⚠️</span>
+      </div>
+      <h3>System Monitor (CPU / RAM / Disk / Suhu)</h3>
+      <p class="tool-desc">Dashboard pemantau kesehatan hardware secara real-time maupun snapshot satu kali.</p>
+      <ul class="sub-list">
+        <li><strong>Live Dashboard [1]:</strong> Auto-refresh tiap ~1.5 detik dengan bar warna (Hijau/Kuning/Merah); tekan <code>Q</code> untuk berhenti.</li>
+        <li><strong>Hardware Snapshot [2]:</strong> Ambil 1 tangkapan data &amp; otomatis simpan ke Report Exporter <code>[R]</code>.</li>
+        <li><strong>Dukungan Termux:</strong> Memakai fallback <code>/proc/meminfo</code> untuk RAM &amp; <code>termux-api</code> untuk suhu baterai HP.</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: Pantau apakah RAM/CPU laptop kepenuhan atau HP kepanasan saat rendering.</span>
+        <span class="kw-row">Shortcut: 4 | monitor, cpu, ram, temp</span>
+      </div>
+    </article>
+
+    <!-- [10] -->
+    <article class="tool-card" data-cat="network">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[10]</span><span class="cat-tag">Network &amp; System</span></div>
+        <span class="plat-badge plat-partial">Win Full / Termux Sebagian ⚠️</span>
+      </div>
+      <h3>Network Recon Hub (4-in-1)</h3>
+      <p class="tool-desc">Paket diagnostik jaringan tingkat lanjut untuk mengecek perangkat LAN, port, koneksi aktif, dan info domain.</p>
+      <ul class="sub-list">
+        <li><strong>[1] LAN / Wi-Fi Device Scanner:</strong> Scan subnet lokal untuk melihat perangkat yang online (IP, MAC, merek/vendor, hostname).</li>
+        <li><strong>[2] TCP Port Scanner:</strong> Scan port terbuka (Top 25, Web/Dev, atau custom range misal <code>1-1024</code>) + identifikasi service.</li>
+        <li><strong>[3] Active Connections (Mini Netstat):</strong> Lihat aplikasi apa yang sedang membuka koneksi internet (ESTABLISHED/LISTEN) + PID.</li>
+        <li><strong>[4] SSL, DNS &amp; WHOIS Inspector:</strong> Cek tanggal expired sertifikat SSL, record DNS (A/AAAA/MX/NS/TXT), dan registrar WHOIS domain.</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: Cek siapa saja yang numpang Wi-Fi, cek SSL website kapan expired, atau cek port server lokal.</span>
+        <span class="kw-row">Shortcut: 10 | recon, lan, port, netstat, ssl, whois</span>
+      </div>
+    </article>
+
+    <!-- [11] -->
+    <article class="tool-card" data-cat="network">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[11]</span><span class="cat-tag">Network &amp; System</span></div>
+        <span class="plat-badge plat-partial">Win Full / Termux Cleaner ⚠️</span>
+      </div>
+      <h3>System Cleaner, Startup &amp; Focus Mode</h3>
+      <p class="tool-desc">Bersihkan file sampah dengan aman, kelola startup, dan legakan RAM sebelum kerja atau gaming.</p>
+      <ul class="sub-list">
+        <li><strong>[1] Deep Junk &amp; Cache Cleaner:</strong> Scan &amp; preview ukuran sampah (<code>%TEMP%</code>, cache browser, cache pip/yt-dlp, thumbnail, Prefetch, Recycle Bin / cache Termux APT) sebelum dihapus. Aman — tidak menyentuh password/bookmark!</li>
+        <li><strong>[2] Startup Apps Manager:</strong> Lihat daftar aplikasi startup Windows (Registry &amp; folder Startup); bisa <strong>Disable aman</strong> (otomatis dibackup) dan <strong>Restore</strong> kapan saja.</li>
+        <li><strong>[3] Focus / Game Mode:</strong> Tampilkan Top 15 proses paling boros RAM/CPU (proses kritis OS dilindungi ketat!) + tombol <strong>One-Click Boost</strong> untuk tutup browser/launcher background.</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: Bersihkan bergiga-giga cache sampah di Windows/Termux atau bebaskan RAM cepat sebelum main game.</span>
+        <span class="kw-row">Shortcut: 11 | clean, junk, cache, startup, focus, game</span>
+      </div>
+    </article>
+
+    <!-- [5] -->
+    <article class="tool-card" data-cat="files">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[ 5]</span><span class="cat-tag">Storage &amp; Privacy</span></div>
+        <span class="plat-badge plat-both">Win + Termux ✅</span>
+      </div>
+      <h3>Auto Folder Organizer &amp; Cleaner</h3>
+      <p class="tool-desc">Merapikan folder berantakan (seperti <code>Downloads</code>) dalam hitungan detik dengan preview wajib.</p>
+      <ul class="sub-list">
+        <li><strong>Pengelompokan Otomatis:</strong> Memisahkan file ke subfolder <em>Images, Documents, Videos, Audio, Installers, Archives, Code</em>.</li>
+        <li><strong>Aman dari Timpa File:</strong> Ada <em>Dry-Run Preview</em> sebelum memindahkan dan penamaan anti-bentrok jika ada nama file kembar.</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: Rapikan folder Downloads PC atau /sdcard/Download HP yang isinya ratusan file campur aduk.</span>
+        <span class="kw-row">Shortcut: 5 | organize, folder, sort</span>
+      </div>
+    </article>
+
+    <!-- [6] -->
+    <article class="tool-card" data-cat="files">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[ 6]</span><span class="cat-tag">Storage &amp; Privacy</span></div>
+        <span class="plat-badge plat-both">Win + Termux ✅</span>
+      </div>
+      <h3>Large File &amp; Duplicate Finder</h3>
+      <p class="tool-desc">Pemburu ruang penyimpanan: temukan file raksasa dan file duplikat kembar dengan presisi tinggi.</p>
+      <ul class="sub-list">
+        <li><strong>Top 20 Largest Files:</strong> Langsung daftar 20 file terbesar dalam sebuah folder/drive beserta lokasi lengkapnya.</li>
+        <li><strong>Exact SHA-256 Duplicate Finder:</strong> Membandingkan isi asli file pakai hash SHA-256 (bukan sekadar nama!), jadi pasti akurat 100% meski namanya beda.</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: Cari kenapa memori HP/disk C tiba-tiba penuh dan hapus file download yang dobel-dobel.</span>
+        <span class="kw-row">Shortcut: 6 | storage, large, duplicate, dup</span>
+      </div>
+    </article>
+
+    <!-- [12] -->
+    <article class="tool-card" data-cat="files">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[12]</span><span class="cat-tag">Storage &amp; Privacy</span></div>
+        <span class="plat-badge plat-both">Win + Termux ✅</span>
+      </div>
+      <h3>Privacy &amp; Security Vault (4-in-1)</h3>
+      <p class="tool-desc">Brankas privasi &amp; keamanan file lengkap untuk melindungi data sensitif.</p>
+      <ul class="sub-list">
+        <li><strong>[1] EXIF / Metadata Inspector &amp; Stripper:</strong> Deteksi koordinat GPS &amp; tipe kamera pada foto, lalu bersihkan total (satuan/per folder) tanpa merusak orientasi gambar.</li>
+        <li><strong>[2] File &amp; Folder Encryptor/Decryptor:</strong> Kunci <strong>1 file maupun 1 folder penuh</strong> dengan password (<code>.jordienc</code> / <code>.zip.jordienc</code>) memakai <em>PBKDF2-SHA256 + CTR-HMAC</em> (anti-tamper &amp; auto-ekstrak saat dibuka).</li>
+        <li><strong>[3] Secure File Shredder:</strong> Timpa isi file dengan data acak + nol berlapis lalu acak nama file sebelum dihapus permanen agar tidak bisa di-recovery (wajib ketik <code>SHRED</code>).</li>
+        <li><strong>[4] File Hash / Checksum Verifier:</strong> Hitung <code>MD5</code>, <code>SHA-1</code>, <code>SHA-256</code>, <code>SHA-512</code> &amp; cocokkan dengan checksum resmi untuk memastikan file download asli/tidak korup.</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: Hapus GPS foto sebelum upload sosmed, kunci folder pribadi, atau cek keaslian file ISO.</span>
+        <span class="kw-row">Shortcut: 12 | privacy, vault, exif, encrypt, shred, hash</span>
+      </div>
+    </article>
+
+    <!-- [13] -->
+    <article class="tool-card" data-cat="files">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[13]</span><span class="cat-tag">Storage &amp; Privacy</span></div>
+        <span class="plat-badge plat-both">Win + Termux ✅</span>
+      </div>
+      <h3>Bulk File Renamer (Dry-Run &amp; Undo)</h3>
+      <p class="tool-desc">Mengganti nama puluhan hingga ribuan file sekaligus secara rapi dan aman.</p>
+      <ul class="sub-list">
+        <li><strong>5 Mode Rename:</strong> Tambah Prefix/Suffix, Penomoran Urut (<code>IMG_001.jpg</code>), Find &amp; Replace (Teks/Regex), Format Huruf (<code>snake_case</code>, <code>kebab-case</code>, lower/UPPER/Title), dan Tambah Tanggal Modifikasi (<code>YYYY-MM-DD_</code>).</li>
+        <li><strong>Preview &amp; Anti-Bentrok:</strong> Selalu menampilkan tabel sebelum vs sesudah + rename dua-tahap (aman untuk ubah kapitalisasi di Windows).</li>
+        <li><strong>[U] One-Click Undo:</strong> Salah rename? Tekan <code>U</code> untuk mengembalikan seluruh nama file seperti semula!</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: Rapikan ratusan foto acara jadi <code>Wisuda_001.jpg</code> dst. dalam 2 detik.</span>
+        <span class="kw-row">Shortcut: 13 | rename, bulk, regex, undo</span>
+      </div>
+    </article>
+
+    <!-- [16] -->
+    <article class="tool-card" data-cat="files">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[16]</span><span class="cat-tag">Storage &amp; Transfer</span></div>
+        <span class="plat-badge plat-both">Win + Termux ✅</span>
+      </div>
+      <h3>Instant Wi-Fi File Drop (PC &harr; HP via QR)</h3>
+      <p class="tool-desc">Transfer file ukuran besar bolak-balik antara laptop &amp; HP satu Wi-Fi tanpa kabel dan tanpa kuota!</p>
+      <ul class="sub-list">
+        <li><strong>Web UI Dark Neon + QR:</strong> Scan QR dari kamera HP untuk langsung buka halaman upload/download lokal.</li>
+        <li><strong>Multi-File Upload &amp; Progress Bar:</strong> Kirim banyak foto/video sekaligus tanpa dikompres seperti WhatsApp.</li>
+        <li><strong>Quick Text/Link Drop &amp; Optional PIN:</strong> Kirim catatan/link cepat antar perangkat + proteksi PIN 4-digit.</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: Pindahkan ratusan foto/video dari HP ke PC tanpa kabel USB dengan kecepatan penuh Wi-Fi.</span>
+        <span class="kw-row">Shortcut: 16 | drop, wifidrop, transfer, share, kirim</span>
+      </div>
+    </article>
+
+    <!-- [18] -->
+    <article class="tool-card" data-cat="files">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[18]</span><span class="cat-tag">Cyber Security</span></div>
+        <span class="plat-badge plat-partial">Win Full / Termux Stego+Leak ⚠️</span>
+      </div>
+      <h3>Cyber Secrets (Stego / Saved Wi-Fi / Leak Check)</h3>
+      <p class="tool-desc">3 alat rahasia keamanan siber tanpa library eksternal tambahan.</p>
+      <ul class="sub-list">
+        <li><strong>[1] PNG Image Steganography:</strong> Sembunyikan pesan rahasia (bisa dienkripsi password!) ke dalam piksel foto <code>.png</code> tanpa mengubah tampilan gambar.</li>
+        <li><strong>[2] Saved Wi-Fi Password Viewer + QR (Windows):</strong> Tampilkan semua password Wi-Fi yang pernah tersimpan di laptop &amp; langsung ubah jadi QR Code.</li>
+        <li><strong>[3] Password Breach Checker (k-Anonymity):</strong> Cek apakah password pernah bocor di database HaveIBeenPwned secara aman (hanya kirim 5 huruf awal hash SHA-1).</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: Cek password Wi-Fi rumah yang lupa di laptop atau sisipkan pesan rahasia di foto PNG.</span>
+        <span class="kw-row">Shortcut: 18 | stego, secret, saved, breach, leak, pwned</span>
+      </div>
+    </article>
+
+    <!-- [7] -->
+    <article class="tool-card" data-cat="media">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[ 7]</span><span class="cat-tag">Media &amp; Productivity</span></div>
+        <span class="plat-badge plat-both">Win + Termux ✅</span>
+      </div>
+      <h3>Universal File &amp; Target-Size Compressor</h3>
+      <p class="tool-desc">Kompres <strong>SEMUA ekstensi file</strong> ke <strong>target ukuran spesifik</strong> (misal <code>200KB</code>, <code>500KB</code>, <code>1.5MB</code>)!</p>
+      <ul class="sub-list">
+        <li><strong>[1] Target-Size Smart Compressor:</strong> Otomatis memilih mesin terbaik: <strong>PDF</strong> (optimasi stream + rekompres gambar via <code>pypdf</code>), <strong>JPG/WebP</strong> (binary search kualitas tertinggi), <strong>PNG</strong> (quantization warna ala TinyPNG, tetap transparan!), <strong>DOCX/XLSX/PPTX</strong> (rekompres media di dalam dokumen), <strong>Video/Audio</strong> (hitung bitrate FFmpeg), hingga <strong>file ekstensi apa pun</strong> via ZIP/LZMA.</li>
+        <li><strong>[2] &amp; [3] Preset Batch Image / Video:</strong> Kompres massal berdasarkan preset kualitas (85%/70%/50%) atau CRF video.</li>
+        <li><strong>[4] Ultra-Archive &amp; Split/Rejoin:</strong> Buat arsip <code>.zip</code> LZMA / <code>.xz</code> maksimal, plus pecah file raksasa jadi potongan tepat &le; target (<code>.part001</code>) &amp; gabungkan lagi kapan saja!</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: Kecilkan scan PDF Ijazah/KTP 3MB jadi pas &le; 200KB untuk syarat upload CPNS/lamaran kerja.</span>
+        <span class="kw-row">Shortcut: 7 | compress, kompres, target, 200kb, pdf, lzma</span>
+      </div>
+    </article>
+
+    <!-- [8] -->
+    <article class="tool-card" data-cat="media">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[ 8]</span><span class="cat-tag">Media &amp; Productivity</span></div>
+        <span class="plat-badge plat-both">Win + Termux ✅</span>
+      </div>
+      <h3>Media &amp; Audio Downloader (Video / MP3)</h3>
+      <p class="tool-desc">Download video atau langsung ekstrak lagu MP3 dari berbagai platform bebas iklan pop-up.</p>
+      <ul class="sub-list">
+        <li><strong>Engine yt-dlp + FFmpeg:</strong> Mendukung YouTube, TikTok, Instagram, dan ratusan situs lain.</li>
+        <li><strong>Pilih Kualitas:</strong> Simpan video MP4 kualitas terbaik / HD atau langsung konversi menjadi file audio <code>.mp3</code> ke folder Downloads.</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: Unduh video tutorial atau simpan audio podcast/musik jadi MP3 langsung di HP/PC.</span>
+        <span class="kw-row">Shortcut: 8 | download, youtube, yt, mp3, tiktok</span>
+      </div>
+    </article>
+
+    <!-- [9] -->
+    <article class="tool-card" data-cat="media">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[ 9]</span><span class="cat-tag">Media &amp; Productivity</span></div>
+        <span class="plat-badge plat-both">Win + Termux ✅</span>
+      </div>
+      <h3>Product Price &amp; Discount Tracker</h3>
+      <p class="tool-desc">Memantau harga halaman produk secara otomatis dan memberi alarm saat harga turun.</p>
+      <ul class="sub-list">
+        <li><strong>Smart Price Parser:</strong> Membaca harga dari JSON-LD, OpenGraph meta tag, dan pola mata uang.</li>
+        <li><strong>Target Price Alert:</strong> Set harga impianmu — jika turun ke target, langsung bunyi bel (dan getar + notifikasi di Termux!).</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: Pantau barang incaran biar langsung tahu pas flash sale atau turun harga.</span>
+        <span class="kw-row">Shortcut: 9 | price, tracker, discount</span>
+      </div>
+    </article>
+
+    <!-- [14] -->
+    <article class="tool-card" data-cat="media">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[14]</span><span class="cat-tag">Media &amp; Productivity</span></div>
+        <span class="plat-badge plat-both">Win + Termux ✅</span>
+      </div>
+      <h3>Media Studio Toolkit (6-in-1)</h3>
+      <p class="tool-desc">Studio pengolahan gambar, PDF, dan video serba bisa tanpa perlu aplikasi editing berat.</p>
+      <ul class="sub-list">
+        <li><strong>[1] Batch Image Converter:</strong> Ubah format massal antar <code>WEBP</code>, <code>PNG</code>, <code>JPG</code>, <code>BMP</code>, dan <code>ICO</code>.</li>
+        <li><strong>[2] Images to PDF Merger:</strong> Gabungkan banyak foto (urut otomatis) menjadi 1 dokumen <code>.pdf</code> rapi.</li>
+        <li><strong>[3] Batch Text Watermark:</strong> Tempel stempel teks transparan (posisi &amp; opasitas custom) ke banyak foto sekaligus.</li>
+        <li><strong>[4] Video Trimmer:</strong> Potong durasi video (Start &rarr; End) mode instan lossless atau re-encode presisi.</li>
+        <li><strong>[5] Video to Audio Extractor:</strong> Pisahkan suara dari video lokal menjadi <code>MP3</code> (192k/320k), <code>M4A</code>, atau <code>WAV</code>.</li>
+        <li><strong>[6] Video to Animated GIF:</strong> Ubah potongan video jadi GIF tajam berpalet warna optimal.</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: Gabung foto catatan jadi 1 PDF, kasih watermark ke foto produk jualan, atau potong video jadi GIF.</span>
+        <span class="kw-row">Shortcut: 14 | studio, convert, pdf, watermark, trim, gif</span>
+      </div>
+    </article>
+
+    <!-- [15] -->
+    <article class="tool-card" data-cat="media">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[15]</span><span class="cat-tag">Media &amp; Productivity</span></div>
+        <span class="plat-badge plat-partial">Win Full / Termux QR+Pass ⚠️</span>
+      </div>
+      <h3>Quick Utils (Password, Custom QR &amp; Timed Hotspot)</h3>
+      <p class="tool-desc">Kumpulan utilitas produktivitas harian paling praktis: Password Fortress, Custom QR .PNG, &amp; Guest Hotspot berdurasi.</p>
+      <ul class="sub-list">
+        <li><strong>[1] Password Fortress:</strong> Buat password kriptografis / passphrase mudah diingat, analisis skor kekuatan &amp; estimasi waktu bobol brute-force, plus copy clipboard.</li>
+        <li><strong>[2] Custom QR Code Generator (.PNG):</strong> Buat QR dari <strong>Link/URL</strong>, <strong>Wi-Fi</strong>, atau <strong>WhatsApp</strong> — tampil di terminal &amp; simpan jadi <code>.PNG</code> dengan <strong>Custom Warna (#HEX)</strong>, bentuk <strong>Kotak/Rounded/Dots</strong>, <strong>Logo di tengah (ECC-H 30%)</strong>, dan <strong>Teks Caption</strong>!</li>
+        <li><strong>[3] Windows Temporary Guest Hotspot + QR Auto-Off:</strong> <em>(Khusus Windows 10/11)</em> Nyalakan Mobile Hotspot sementara + QR scan dengan durasi <strong>5m / 10m / 15m / 30m / Custom</strong>, lihat jumlah tamu konek live, tekan <code>+</code> untuk tambah +5 menit, dan otomatis MATI + putus tamu + pulihkan SSID asli saat waktu habis!</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: Bikin QR link Instagram pakai logo sendiri (.PNG) atau bagiin hotspot laptop 10 menit buat teman.</span>
+        <span class="kw-row">Shortcut: 15 | qr, hotspot, guest, pass, password</span>
+      </div>
+    </article>
+
+    <!-- [17] -->
+    <article class="tool-card" data-cat="media">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[17]</span><span class="cat-tag">PDF Pro Suite</span></div>
+        <span class="plat-badge plat-both">Win + Termux ✅</span>
+      </div>
+      <h3>PDF Pro Suite (6-in-1)</h3>
+      <p class="tool-desc">Toolkit lengkap pengolahan dokumen PDF lokal tanpa upload ke situs online.</p>
+      <ul class="sub-list">
+        <li><strong>[1] Merge PDF &amp; [2] Split/Extract:</strong> Gabungkan banyak PDF jadi 1, ambil halaman tertentu (<code>1-3, 5</code>), atau pecah setiap halaman jadi file terpisah.</li>
+        <li><strong>[3] Lock &amp; [4] Unlock PDF:</strong> Pasang password standar PDF viewer atau hapus password PDF milik sendiri.</li>
+        <li><strong>[5] Rotate &amp; [6] Extract Text:</strong> Putar halaman scan terbalik (90&deg;/180&deg;/270&deg;) dan ekstrak seluruh teks + metadata PDF ke <code>.txt</code>.</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: Gabung berkas lamaran CV + Ijazah + Transkrip jadi 1 PDF lalu kunci pakai password.</span>
+        <span class="kw-row">Shortcut: 17 | pdf, pdfpro, merge, split, rotate, unlock</span>
+      </div>
+    </article>
+
+    <!-- [19] -->
+    <article class="tool-card" data-cat="media">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[19]</span><span class="cat-tag">Creator Extras</span></div>
+        <span class="plat-badge plat-both">Win + Termux ✅</span>
+      </div>
+      <h3>Auto Pasfoto BG Remover &amp; YT Subtitles</h3>
+      <p class="tool-desc">Bikin pasfoto formal otomatis &amp; ekstrak teks transkrip/chapter video YouTube.</p>
+      <ul class="sub-list">
+        <li><strong>[1] Auto Pasfoto &amp; BG Remover:</strong> Hapus background foto (AI <code>rembg</code> opsional atau cutout studio bawaan Pillow), ganti warna ke <strong>Merah / Biru / Putih / Transparan</strong>, crop otomatis <strong>3x4 / 4x6 / 2x3</strong> (300 DPI), plus <strong>1-klik kompres &le; 200KB</strong>!</li>
+        <li><strong>[2] YouTube Subtitles &amp; Chapters:</strong> Unduh subtitle (<code>.vtt/.srt</code>), bersihkan otomatis jadi transkrip teks rapi (<code>.txt</code>), serta daftar timestamp chapter video.</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: Ubah foto latar polos jadi pasfoto 3x4 latar merah &le; 200KB atau ambil transkrip video kuliah YouTube.</span>
+        <span class="kw-row">Shortcut: 19 | pasfoto, bg, rembg, subtitle, transcript</span>
+      </div>
+    </article>
+
+    <!-- [20] -->
+    <article class="tool-card" data-cat="media">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[20]</span><span class="cat-tag">Dev &amp; Automation</span></div>
+        <span class="plat-badge plat-both">Win + Termux ✅</span>
+      </div>
+      <h3>Dev Swiss-Army, API Tester &amp; Smart Backup</h3>
+      <p class="tool-desc">Alat serbaguna developer &amp; backup folder pintar tanpa dependensi eksternal.</p>
+      <ul class="sub-list">
+        <li><strong>[1] Encoder/Decoder:</strong> Base64, URL, Hex, <strong>JWT Token Inspector</strong> (cek header, payload &amp; expiry), serta <strong>JSON Beautifier</strong>.</li>
+        <li><strong>[2] Mini Postman &amp; Webhook:</strong> Kirim request HTTP <code>GET/POST/PUT/DELETE</code> atau kirim pesan cepat ke <strong>Discord Webhook</strong> &amp; <strong>Telegram Bot</strong>.</li>
+        <li><strong>[3] Smart Incremental Auto-Backup:</strong> Deteksi perubahan file lewat manifest SHA-256 — hanya membuat ZIP bertanggal jika ada perubahan + hapus otomatis arsip lama (retention).</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: Decode token JWT, tes API, kirim notifikasi ke Discord/Telegram, atau backup folder kerja.</span>
+        <span class="kw-row">Shortcut: 20 | dev, base64, jwt, api, webhook, backup</span>
+      </div>
+    </article>
+
+    <!-- [21] -->
+    <article class="tool-card" data-cat="office">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[21]</span><span class="cat-tag">Office Suite</span></div>
+        <span class="plat-badge plat-both">Win + Termux</span>
+      </div>
+      <h3>Excel &amp; CSV Data Wrangler</h3>
+      <p class="tool-desc">Olah file laporan CSV/Excel/JSON dengan cepat tanpa perlu rumus rumit.</p>
+      <ul class="sub-list">
+        <li><strong>Fix CSV (Excel ID):</strong> Ubah pemisah ke titik koma (<code>;</code>) + UTF-8 BOM agar CSV langsung terbuka rapi jadi kolom di Excel regional Indonesia.</li>
+        <li><strong>Konversi &amp; Gabung Folder:</strong> Konversi antar <code>.csv</code>, <code>.xlsx</code>, dan <code>.json</code>, serta gabungkan banyak file CSV/Excel dalam satu folder.</li>
+        <li><strong>Clean &amp; Deduplicate:</strong> Bersihkan spasi berlebih, baris kosong, dan hapus baris duplikat otomatis lengkap dengan preview tabel.</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: Rapikan export CSV yang berantakan di Excel atau gabung laporan bulanan jadi satu file XLSX.</span>
+        <span class="kw-row">Shortcut: 21 | excel, csv, xlsx, merge, dedup, office</span>
+      </div>
+    </article>
+
+    <!-- [22] -->
+    <article class="tool-card" data-cat="office">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[22]</span><span class="cat-tag">Office Suite</span></div>
+        <span class="plat-badge plat-both">Win + Termux</span>
+      </div>
+      <h3>PDF e-Sign &amp; Office Stamp</h3>
+      <p class="tool-desc">Tempel tanda tangan transparan atau stempel kantor ke halaman PDF secara lokal.</p>
+      <ul class="sub-list">
+        <li><strong>Stempel Kantor Instan:</strong> Pilih <code>LUNAS</code>, <code>APPROVED</code>, <code>DRAFT</code>, <code>CONFIDENTIAL</code>, <code>URGENT</code>, <code>COPY</code>, atau teks custom + tanggal.</li>
+        <li><strong>Tanda Tangan Transparan:</strong> Upload foto tanda tangan (.png/.jpg), latar putih otomatis dihapus jadi transparan.</li>
+        <li><strong>Kontrol Penuh:</strong> Atur halaman target (<code>last</code>, <code>first</code>, <code>all</code>, <code>1,3-5</code>), posisi, ukuran, opacity, dan live preview sebelum disimpan.</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: Beri stempel LUNAS pada invoice PDF atau tempel tanda tangan di halaman terakhir kontrak.</span>
+        <span class="kw-row">Shortcut: 22 | sign, esign, stamp, stempel, lunas, pdf</span>
+      </div>
+    </article>
+
+    <!-- [23] -->
+    <article class="tool-card" data-cat="office">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[23]</span><span class="cat-tag">Office Suite</span></div>
+        <span class="plat-badge plat-both">Win + Termux</span>
+      </div>
+      <h3>Document Compare (Diff) &amp; Text Polisher</h3>
+      <p class="tool-desc">Bandingkan dua versi draf dokumen dan rapikan teks copy-paste dari PDF.</p>
+      <ul class="sub-list">
+        <li><strong>Document Compare (Diff):</strong> Baca <code>.txt</code>, <code>.md</code>, <code>.pdf</code>, <code>.docx</code>, atau teks tempel untuk menampilkan baris tambah (<code>+</code>), hapus (<code>-</code>), dan persentase kemiripan.</li>
+        <li><strong>Copy-Paste Text Polisher:</strong> Satukan baris patah hasil copy dari PDF, rapikan spasi ganda, hapus baris kosong, dan ubah kapitalisasi.</li>
+        <li><strong>Statistik Teks:</strong> Hitung jumlah kata, karakter, paragraf, dan estimasi waktu baca secara instan.</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: Cek revisi kontrak v1 vs v2 atau rapikan paragraf hasil copy-paste dari PDF jurnal/laporan.</span>
+        <span class="kw-row">Shortcut: 23 | diff, compare, polish, text, revisi, pdf</span>
+      </div>
+    </article>
+
+    <!-- [24] -->
+    <article class="tool-card" data-cat="office">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[24]</span><span class="cat-tag">Office Suite</span></div>
+        <span class="plat-badge plat-both">Win + Termux</span>
+      </div>
+      <h3>Invoice &amp; Kwitansi PDF Generator</h3>
+      <p class="tool-desc">Buat Invoice atau Kwitansi PDF ukuran A4 siap cetak dengan hitungan otomatis.</p>
+      <ul class="sub-list">
+        <li><strong>Format Invoice &amp; Kwitansi:</strong> Dukung mata uang <code>IDR</code>/<code>USD</code>, logo perusahaan opsional, nomor dokumen, tanggal, dan catatan pembayaran.</li>
+        <li><strong>Hitungan &amp; Terbilang Otomatis:</strong> Tabel item dinamis dengan diskon (%), PPN (%), grand total, dan teks <strong>Terbilang Bahasa Indonesia</strong>.</li>
+        <li><strong>Live Preview A4:</strong> Lihat hasil layout A4 langsung sebelum menyimpan file PDF.</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: Bikin tagihan jasa freelance atau kwitansi pembayaran resmi dalam hitungan detik.</span>
+        <span class="kw-row">Shortcut: 24 | invoice, kwitansi, receipt, pdf, terbilang</span>
+      </div>
+    </article>
+
+    <!-- [25] -->
+    <article class="tool-card" data-cat="office">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[25]</span><span class="cat-tag">Office Suite</span></div>
+        <span class="plat-badge plat-both">Win + Termux</span>
+      </div>
+      <h3>Pomodoro Focus Timer &amp; Quick Snippets</h3>
+      <p class="tool-desc">Jaga fokus kerja dengan timer Pomodoro dan bank template balasan cepat kantor.</p>
+      <ul class="sub-list">
+        <li><strong>Pomodoro Focus Timer:</strong> Preset <code>25/5</code>, <code>50/10</code>, <code>15/3</code>, atau durasi custom dengan Pause/Resume, catatan target harian, dan penghitung sesi.</li>
+        <li><strong>Quick Reply Snippets:</strong> Simpan template Email, WA, dan info rekening dengan kategori, pencarian cepat, dan tombol 1-klik Copy ke clipboard.</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: Fokus kerja 25 menit tanpa distraksi atau salin template balasan konfirmasi pembayaran dengan 1 klik.</span>
+        <span class="kw-row">Shortcut: 25 | pomodoro, timer, focus, snippet, template</span>
+      </div>
+    </article>
+
+    <!-- [R] -->
+    <article class="tool-card" data-cat="core">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[ R]</span><span class="cat-tag">Toolbox Mgmt</span></div>
+        <span class="plat-badge plat-both">Win + Termux ✅</span>
+      </div>
+      <h3>Export &amp; View Diagnostic Reports</h3>
+      <p class="tool-desc">Pusat riwayat &amp; ekspor hasil diagnosa ke dokumen laporan profesional di folder <code>reports/</code>.</p>
+      <ul class="sub-list">
+        <li><strong>3 Format Ekspor:</strong> <strong>Dark Neon HTML</strong> (siap buka di browser), <strong>TXT</strong> (rapi buat chat), dan <strong>JSON</strong> (terstruktur).</li>
+        <li><strong>Session Bundle:</strong> Ekspor satu hasil scan saja atau gabungkan seluruh hasil diagnosa sesi ini sekaligus.</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: Simpan bukti hasil Speed Test, Port Scan, atau SSL Check untuk laporan kerja/klien.</span>
+        <span class="kw-row">Shortcut: r | report, export, html, json</span>
+      </div>
+    </article>
+
+    <!-- [T] -->
+    <article class="tool-card" data-cat="core">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[ T]</span><span class="cat-tag">Toolbox Mgmt</span></div>
+        <span class="plat-badge plat-both">Win + Termux ✅</span>
+      </div>
+      <h3>Banner Theme Switcher</h3>
+      <p class="tool-desc">Ubah gaya tampilan banner <strong>Dense Cyber Panda</strong> secara live &amp; otomatis tersimpan antar sesi.</p>
+      <ul class="sub-list">
+        <li><strong>4 Pilihan Tema:</strong> <strong>Cyber Panda</strong> (Putih/Cyan/Merah), <strong>Rainbow Lolcat</strong> (gradasi pelangi 256-warna), <strong>Crimson Neon</strong> (Merah-Putih), dan <strong>Matrix Fastfetch</strong> (Hijau Neon).</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: Ganti suasana tampilan terminal sesuai selera biar makin estetik di PC maupun Termux.</span>
+        <span class="kw-row">Shortcut: t | theme, banner, panda, rainbow, matrix</span>
+      </div>
+    </article>
+
+    <!-- [D] -->
+    <article class="tool-card" data-cat="core">
+      <div class="tool-top">
+        <div class="left-badges"><span class="num-badge">[ D]</span><span class="cat-tag">Toolbox Mgmt</span></div>
+        <span class="plat-badge plat-both">Win + Termux ✅</span>
+      </div>
+      <h3>Dependency Manager</h3>
+      <p class="tool-desc">Mengecek status dan menginstall library tambahan secara otomatis tanpa perlu hafal perintah pip/pkg.</p>
+      <ul class="sub-list">
+        <li><strong>Auto-Detect Platform:</strong> Di Windows pakai <code>pip</code> (<code>Pillow</code>, <code>psutil</code>, <code>yt-dlp</code>, <code>imageio-ffmpeg</code>, <code>pypdf</code>); di Termux otomatis menggabungkan <code>pkg install</code> + <code>pip</code> + tombol <code>[S] termux-setup-storage</code>.</li>
+      </ul>
+      <div class="tool-foot">
+        <span class="use-line">Contoh pakai: 1 klik install semua paket yang masih bertanda MISSING setelah pindah perangkat baru.</span>
+        <span class="kw-row">Shortcut: d | dep, deps, install, packages</span>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- SECTION 3: WINDOWS VS TERMUX COMPATIBILITY TABLE -->
+  <div class="sec-head" id="kompatibilitas">
+    <h2>📱 Matriks Kompatibilitas: Windows vs Android Termux</h2>
+    <span class="sub">Ringkasan jujur fitur apa saja yang 100% penuh vs terbatas di HP non-root</span>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Menu</th>
+          <th>Fitur</th>
+          <th>Windows 10/11</th>
+          <th>Android Termux (Non-Root)</th>
+          <th>Catatan Termux</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>[1],[2],[3]</code></td>
+          <td><strong>Web Scanner, Multi-Ping, Speed Test</strong></td>
+          <td class="ok">100% Penuh</td>
+          <td class="ok">100% Penuh</td>
+          <td>Langsung jalan tanpa tambahan apa pun.</td>
+        </tr>
+        <tr>
+          <td><code>[4]</code></td>
+          <td><strong>System Monitor (CPU/RAM/Suhu)</strong></td>
+          <td class="ok">100% Penuh</td>
+          <td class="part">RAM/Disk/Suhu*</td>
+          <td>Install <strong>Termux:API</strong> + <code>pkg install termux-api</code> agar suhu baterai tampil; CPU% dibatasi SELinux di Android 11+.</td>
+        </tr>
+        <tr>
+          <td><code>[5],[6],[13]</code></td>
+          <td><strong>Folder Organizer, Duplicate Finder, Bulk Renamer</strong></td>
+          <td class="ok">100% Penuh</td>
+          <td class="ok">100% Penuh</td>
+          <td>Jalankan <code>termux-setup-storage</code> dulu agar bisa akses <code>/sdcard/Download</code>.</td>
+        </tr>
+        <tr>
+          <td><code>[7],[8],[14]</code></td>
+          <td><strong>Universal Compressor (200KB), Downloader, Media Studio</strong></td>
+          <td class="ok">100% Penuh</td>
+          <td class="ok">100% Penuh</td>
+          <td>Semua PDF, JPG, PNG, Office, Video, Audio, GIF, &amp; yt-dlp berjalan normal via <code>install_termux.sh</code>.</td>
+        </tr>
+        <tr>
+          <td><code>[9]</code></td>
+          <td><strong>Price &amp; Discount Tracker</strong></td>
+          <td class="ok">100% Penuh</td>
+          <td class="ok">100% Penuh</td>
+          <td>Bonus getar &amp; notifikasi Android jika <code>termux-api</code> terpasang.</td>
+        </tr>
+        <tr>
+          <td><code>[10]</code></td>
+          <td><strong>Network Recon (LAN/Port/Netstat/SSL/WHOIS)</strong></td>
+          <td class="ok">100% Penuh</td>
+          <td class="part">Port/SSL/DNS/WHOIS ✅</td>
+          <td>Port Scanner &amp; SSL/DNS/WHOIS penuh; baca ARP MAC &amp; Netstat dibatasi SELinux di Android 10+ non-root.</td>
+        </tr>
+        <tr>
+          <td><code>[11]</code></td>
+          <td><strong>Cleaner, Startup Manager &amp; Focus Mode</strong></td>
+          <td class="ok">100% Penuh</td>
+          <td class="part">Termux Cleaner ✅</td>
+          <td>Cleaner bersihkan cache Termux/pip/APT; Startup Registry &amp; kill aplikasi lain khusus Windows.</td>
+        </tr>
+        <tr>
+          <td><code>[12]</code></td>
+          <td><strong>Privacy &amp; Security Vault (EXIF/Encrypt/Shred/Hash)</strong></td>
+          <td class="ok">100% Penuh</td>
+          <td class="ok">100% Penuh</td>
+          <td>File <code>.jordienc</code> dari Windows bisa dibuka di Termux (dan sebaliknya) dengan password yang sama!</td>
+        </tr>
+        <tr>
+          <td><code>[15]</code></td>
+          <td><strong>Password Fortress &amp; Custom QR (.PNG)</strong></td>
+          <td class="ok">100% Penuh</td>
+          <td class="ok">100% Penuh</td>
+          <td>QR Warna/Dots/Logo/Caption PNG &amp; terminal 100% jalan.</td>
+        </tr>
+        <tr>
+          <td><code>[15]&rarr;[3]</code></td>
+          <td><strong>Temporary Guest Wi-Fi Hotspot + QR Auto-Off</strong></td>
+          <td class="ok">100% Penuh</td>
+          <td class="winonly">Khusus Windows</td>
+          <td>Memakai Windows WinRT Mobile Hotspot API; di Termux tetap bisa pakai QR Wi-Fi statis <code>[15]&rarr;[2]&rarr;[2]</code>.</td>
+        </tr>
+        <tr>
+          <td><code>[16],[17],[19],[20]</code></td>
+          <td><strong>Wi-Fi File Drop, PDF Pro, Pasfoto/YT Subs, Dev &amp; Backup</strong></td>
+          <td class="ok">100% Penuh</td>
+          <td class="ok">100% Penuh</td>
+          <td>Wi-Fi File Drop jalan dua arah di HP maupun PC; PDF Pro, Pasfoto cutout, JWT/API &amp; Smart Backup jalan penuh!</td>
+        </tr>
+        <tr>
+          <td><code>[18]</code></td>
+          <td><strong>Cyber Secrets (Stego / Saved Wi-Fi / Leak Check)</strong></td>
+          <td class="ok">100% Penuh</td>
+          <td class="part">Stego &amp; Leak Check ✅</td>
+          <td>Steganography PNG &amp; Password Breach Check jalan 100%; Saved Wi-Fi Viewer khusus Windows (<code>netsh wlan</code>).</td>
+        </tr>
+        <tr>
+          <td><code>[21]-[25]</code></td>
+          <td><strong>Office &amp; Productivity Suite (Excel/CSV, e-Sign, Diff, Invoice, Pomodoro)</strong></td>
+          <td class="ok">100% Penuh</td>
+          <td class="ok">100% Penuh</td>
+          <td>Fitur olah Excel/CSV, stempel PDF, banding dokumen, generator invoice A4, dan snippets berjalan penuh via CLI di Termux.</td>
+        </tr>
+        <tr>
+          <td><code>[R],[T],[D]</code></td>
+          <td><strong>Report Exporter, Banner Themes, Dep Manager</strong></td>
+          <td class="ok">100% Penuh</td>
+          <td class="ok">100% Penuh</td>
+          <td>4 tema banner termasuk Rainbow 256-warna jalan mulus di Termux.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 4: TIPS & FAQ -->
+  <div class="sec-head" id="tips-faq">
+    <h2>⚡ Tips Cepat &amp; Pertanyaan Umum (FAQ)</h2>
+    <span class="sub">Hal-hal penting biar pemakaian makin maksimal dan aman</span>
+  </div>
+
+  <div class="faq-grid">
+    <div class="faq-card">
+      <h4>1. Quick Search: Tidak Perlu Hafal Nomor Menu!</h4>
+      <p>
+        Di menu utama, kamu boleh langsung ketik kata kunci seperti <code>200kb</code>, <code>kompres</code>,
+        <code>qr</code>, <code>hotspot</code>, <code>exif</code>, <code>ssl</code>, <code>rename</code>,
+        <code>clean</code>, atau <code>theme</code> lalu tekan Enter!
+      </p>
+    </div>
+    <div class="faq-card">
+      <h4>2. Drag &amp; Drop File di Windows</h4>
+      <p>
+        Saat diminta memasukkan path file atau folder, cukup seret (<em>drag &amp; drop</em>) file/folder dari
+        File Explorer ke jendela terminal lalu tekan Enter. Tanda kutip <code>"..."</code> dibersihkan otomatis.
+      </p>
+    </div>
+    <div class="faq-card">
+      <h4>3. Kalau .jordienc Di-rename Jadi .zip, Bisa Dibuka WinRAR?</h4>
+      <p>
+        <strong>Tidak bisa!</strong> Seluruh isi &amp; daftar nama file di dalam <code>.jordienc</code> diacak total
+        dengan autentikasi HMAC. Untuk membukanya, decrypt lagi lewat <code>[12] &rarr; [2] &rarr; [2]</code>
+        dengan password yang benar (file tetap aman 100%, tidak rusak).
+      </p>
+    </div>
+    <div class="faq-card">
+      <h4>4. Kenapa Jangan Lupa Password &amp; Hati-hati Pakai SHRED?</h4>
+      <p>
+        Enkripsi <code>.jordienc</code> bersifat lokal murni tanpa server/reset password. Sementara fitur
+        <code>SHRED</code> menimpa data file permanen dan <strong>tidak masuk Recycle Bin</strong> — pastikan
+        file benar-benar sudah tidak dibutuhkan sebelum mengetik <code>SHRED</code>.
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    <strong>JORDI All-in-One Diagnostic &amp; Utility Toolbox</strong> &bull; Created by <strong>Jordi Si Kasep Soleh</strong><br>
+    Dokumentasi Lengkap Windows 10/11 &amp; Android Termux &bull; 28 Modul Aktif
+  </footer>
+</div>
+
+<script>
+  // Interactive Filter & Search
+  const searchBox = document.getElementById('searchBox');
+  const buttons = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.tool-card');
+  const countNote = document.getElementById('countNote');
+  let activeCat = 'all';
+
+  function applyFilter() {
+    const q = searchBox.value.trim().toLowerCase();
+    let visible = 0;
+    cards.forEach(card => {
+      const cat = card.dataset.cat;
+      const text = card.innerText.toLowerCase();
+      const matchCat = (activeCat === 'all' || cat === activeCat);
+      const matchText = (!q || text.includes(q));
+      const show = matchCat && matchText;
+      card.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+    countNote.textContent = `Menampilkan ${visible} dari ${cards.length} fitur.`;
+  }
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.dataset.cat;
+      applyFilter();
+    });
+  });
+  searchBox.addEventListener('input', applyFilter);
+
+  // One-click Copy buttons for install commands
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const text = btn.dataset.copy;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          btn.textContent = 'Copied!';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = 'Copy';
+            btn.classList.remove('copied');
+          }, 1500);
+        });
+      }
+    });
+  });
+</script>
+</body>
+</html>

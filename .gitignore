@@ -1,0 +1,29 @@
+# Byte-compiled / Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+
+# PyInstaller / Inno Setup build outputs
+build/
+dist/
+*.spec
+*.exe
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Runtime generated reports, backups, and sensitive encrypted vaults
+reports/
+backups/
+*.jordienc
+
+# OS & Editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
